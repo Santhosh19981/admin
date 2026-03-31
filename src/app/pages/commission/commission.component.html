@@ -1,0 +1,68 @@
+<div class="space-y-6">
+  <div>
+    <h1 class="text-2xl font-bold text-gray-900 dark:text-white">Commission Control</h1>
+    <p class="text-sm text-gray-500">Manage the platform fee percentage for all car bookings in Australia.</p>
+  </div>
+
+  <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+    <div class="lg:col-span-1 space-y-6">
+      <div class="card bg-primary text-white border-none shadow-2xl relative overflow-hidden">
+        <div class="relative z-10">
+          <p class="text-xs font-bold uppercase opacity-60 mb-2">Current Active Rate</p>
+          <div class="flex items-end gap-1">
+            <h2 class="text-5xl font-black">{{ currentCommission?.percentage || 15 }}%</h2>
+            <span class="text-xs mb-2 opacity-80">Platform Fee</span>
+          </div>
+          <p class="text-[10px] mt-4 opacity-60 italic">Last updated: {{ currentCommission?.effective_from | date:'mediumDate' }}</p>
+        </div>
+        <div class="absolute -right-8 -bottom-8 w-32 h-32 bg-white/10 rounded-full blur-2xl"></div>
+      </div>
+
+      <div class="card space-y-4">
+        <h3 class="font-bold text-gray-800 dark:text-white">Update Commission</h3>
+        <p class="text-xs text-gray-500">Changes will apply to all NEW bookings immediately after update.</p>
+        
+        <div>
+          <label class="block text-xs font-bold text-gray-400 uppercase mb-2">New Percentage (%)</label>
+          <input type="number" [(ngModel)]="newPercentage" class="form-input" placeholder="e.g. 12.5" min="0" max="50" />
+        </div>
+
+        <button (click)="updateCommission()" class="btn-primary w-full">Update Platform Fee</button>
+      </div>
+    </div>
+
+    <div class="lg:col-span-2">
+      <div class="card p-0 overflow-hidden shadow-lg">
+        <div class="p-6 border-b border-gray-100">
+          <h3 class="font-bold">Commission History</h3>
+        </div>
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Date Changed</th>
+              <th>Percentage</th>
+              <th>Updated By</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (row of history; track row.id) {
+              <tr>
+                <td class="text-sm">{{ row.effective_from | date:'medium' }}</td>
+                <td class="font-bold text-gray-900">{{ row.percentage }}%</td>
+                <td class="text-sm">Admin</td>
+                <td>
+                  @if ($first) {
+                    <span class="badge badge-approved">Active</span>
+                  } @else {
+                    <span class="badge badge-completed">Archived</span>
+                  }
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>

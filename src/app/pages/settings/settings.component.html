@@ -1,0 +1,71 @@
+<div class="space-y-6">
+  <div>
+    <h1 class="text-2xl font-bold text-gray-900 dark:text-white">System Settings</h1>
+    <p class="text-sm text-gray-500">Configure global platform parameters and integration keys.</p>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+    <div class="space-y-6">
+      <div class="card">
+        <h3 class="font-bold mb-4 flex items-center gap-2">
+          <svg class="w-5 h-5 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+          Payment Integration (Stripe)
+        </h3>
+        <div class="space-y-4">
+          <div>
+            <label class="block text-xs font-bold text-gray-400 mb-1">Stripe Publishable Key</label>
+            <input type="text" value="pk_test_************************" readonly class="form-input bg-gray-50 italic" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-gray-400 mb-1">Stripe Webhook Secret</label>
+            <input type="password" value="whsec_***********************" readonly class="form-input bg-gray-50" />
+          </div>
+          <p class="text-[10px] text-gray-400 italic">Keys are managed via environment variables for security.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 class="font-bold mb-4">Notification Settings</h3>
+        <div class="space-y-4">
+          <div class="flex items-center justify-between p-3 bg-gray-50 rounded-xl">
+            <span class="text-sm font-medium">Email Alerts (Admin)</span>
+            <div class="w-10 h-5 bg-primary rounded-full relative">
+              <div class="absolute right-1 top-1 w-3 h-3 bg-white rounded-full"></div>
+            </div>
+          </div>
+          <div class="flex items-center justify-between p-3 bg-gray-50 rounded-xl">
+            <span class="text-sm font-medium">FCM Push (Owner)</span>
+            <div class="w-10 h-5 bg-primary rounded-full relative">
+              <div class="absolute right-1 top-1 w-3 h-3 bg-white rounded-full"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="space-y-6">
+      <div class="card">
+        <h3 class="font-bold mb-4">Platform Info</h3>
+        <div class="space-y-4">
+          <div>
+            <label class="block text-xs font-bold text-gray-400 mb-1">App Name</label>
+            <input type="text" value="CarMate Australia" class="form-input" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-gray-400 mb-1">Support Email</label>
+            <input type="email" value="support@carmate.com.au" class="form-input" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-gray-400 mb-1">Default Currency</label>
+            <select class="form-input">
+              <option>AUD ($)</option>
+              <option>NZD ($)</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <button class="btn-primary w-full">Save Changes</button>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,130 @@
+<div class="space-y-8 pb-10">
+  <!-- Stats Grid -->
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+    <app-stat-card 
+      title="Total Revenue" 
+      [value]="((stats?.total_revenue || 0) | currency:'AUD') || '$0.00'" 
+      icon="<svg class='w-6 h-6' fill='none' stroke='currentColor' viewBox='0 0 24 24'><path stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z'/></svg>"
+      color="#1E3A8A"
+      [trend]="12.5"
+    />
+    <app-stat-card 
+      title="Total Bookings" 
+      [value]="stats?.total_bookings || 0" 
+      icon="<svg class='w-6 h-6' fill='none' stroke='currentColor' viewBox='0 0 24 24'><path stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z'/></svg>"
+      color="#10B981"
+      [trend]="8.2"
+    />
+    <app-stat-card 
+      title="Pending Approvals" 
+      [value]="stats?.pending_cars || 0" 
+      icon="<svg class='w-6 h-6' fill='none' stroke='currentColor' viewBox='0 0 24 24'><path stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z'/></svg>"
+      color="#F59E0B"
+    />
+    <app-stat-card 
+      title="Total Users" 
+      [value]="(stats?.total_customers || 0) + (stats?.total_owners || 0)" 
+      icon="<svg class='w-6 h-6' fill='none' stroke='currentColor' viewBox='0 0 24 24'><path stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z'/></svg>"
+      color="#8B5CF6"
+    />
+  </div>
+
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+    <!-- Revenue Chart -->
+    <div class="card p-6">
+      <div class="flex items-center justify-between mb-6">
+        <h3 class="text-lg font-bold text-gray-800 dark:text-white">Revenue Performance</h3>
+        <select class="bg-gray-50 border border-gray-200 text-sm rounded-lg p-1.5 dark:bg-dark-900 dark:border-gray-700">
+          <option>Last 6 Months</option>
+          <option>Last Year</option>
+        </select>
+      </div>
+      <div class="h-64 flex items-center justify-center bg-gray-50 dark:bg-dark-900 rounded-xl border border-dashed border-gray-300 dark:border-gray-700">
+        <p class="text-gray-400 text-sm">Revenue analytics chart will render here</p>
+      </div>
+    </div>
+
+    <!-- Recent Bookings -->
+    <div class="card p-6">
+      <div class="flex items-center justify-between mb-6">
+        <h3 class="text-lg font-bold text-gray-800 dark:text-white">Recent Bookings</h3>
+        <button routerLink="/bookings" class="text-primary text-sm font-semibold hover:underline">View All</button>
+      </div>
+      <div class="space-y-4">
+        @for (booking of recentBookings; track booking.id) {
+          <div class="flex items-center gap-4 p-3 hover:bg-gray-50 dark:hover:bg-dark-900 rounded-xl transition-colors">
+            <div class="w-12 h-12 bg-primary-50 dark:bg-primary/20 rounded-lg flex items-center justify-center text-primary">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            </div>
+            <div class="flex-1">
+              <p class="text-sm font-bold text-gray-900 dark:text-white">{{ booking.brand }} {{ booking.model }}</p>
+              <p class="text-xs text-gray-500">{{ booking.customer_name }} • {{ booking.created_at | date:'mediumDate' }}</p>
+            </div>
+            <div class="text-right">
+              <p class="text-sm font-bold text-gray-900 dark:text-white">{{ booking.total_amount | currency:'AUD' }}</p>
+              <p [class]="'badge-' + booking.status">{{ booking.status }}</p>
+            </div>
+          </div>
+        } @empty {
+          <p class="text-center text-gray-400 py-10">No recent bookings found</p>
+        }
+      </div>
+    </div>
+  </div>
+
+  <!-- Pending Approvals Preview -->
+  <div class="card p-6">
+    <div class="flex items-center justify-between mb-6">
+      <h3 class="text-lg font-bold text-gray-800 dark:text-white">Pending Car Approvals</h3>
+      <button routerLink="/cars" class="btn-primary !py-1.5 !px-4 text-xs">Verify All</button>
+    </div>
+    <div class="overflow-x-auto">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Car Details</th>
+            <th>Owner</th>
+            <th>Daily Rate</th>
+            <th>Location</th>
+            <th>Documents</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (car of pendingCars; track car.id) {
+            <tr>
+              <td>
+                <div class="flex items-center gap-3">
+                  <div class="w-10 h-10 rounded bg-gray-200 animate-pulse"></div>
+                  <div>
+                    <p class="font-bold text-gray-900 dark:text-white">{{ car.brand }} {{ car.model }}</p>
+                    <p class="text-xs text-gray-500">{{ car.year }} • {{ car.fuel_type }}</p>
+                  </div>
+                </div>
+              </td>
+              <td>
+                <p class="text-sm font-medium">{{ car.owner_name }}</p>
+                <p class="text-xs text-gray-500">ID: {{ car.license_no || 'Pending' }}</p>
+              </td>
+              <td class="font-bold">{{ car.weekly_price | currency:'AUD' }}</td>
+              <td class="text-sm">{{ car.location_city }}, {{ car.location_state }}</td>
+              <td>
+                <span class="badge bg-blue-50 text-blue-600">Verification Pending</span>
+              </td>
+              <td>
+                <div class="flex gap-2">
+                  <button (click)="approveCar(car.id)" class="p-1.5 text-emerald-600 hover:bg-emerald-50 rounded-lg" title="Approve">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                  </button>
+                  <button (click)="rejectCar(car.id)" class="p-1.5 text-red-600 hover:bg-red-50 rounded-lg" title="Reject">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

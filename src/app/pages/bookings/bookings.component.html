@@ -1,0 +1,80 @@
+<div class="space-y-6">
+  <div class="flex items-center justify-between">
+    <div>
+      <h1 class="text-2xl font-bold text-gray-900 dark:text-white">Platform Bookings</h1>
+      <p class="text-sm text-gray-500">View and manage all car rental bookings across Australia.</p>
+    </div>
+    <div class="flex gap-3">
+      <select class="form-input !py-2 !px-4 text-sm w-40">
+        <option value="">All Statuses</option>
+        <option value="confirmed">Confirmed</option>
+        <option value="active">Active</option>
+        <option value="completed">Completed</option>
+        <option value="cancelled">Cancelled</option>
+      </select>
+      <button class="btn-primary !py-2 !px-4 text-sm flex items-center gap-2">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+        Export Report
+      </button>
+    </div>
+  </div>
+
+  <div class="card p-0 overflow-hidden shadow-xl">
+    <div class="overflow-x-auto">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Booking ID</th>
+            <th>Car Details</th>
+            <th>Customer</th>
+            <th>Dates & Weeks</th>
+            <th>Total Amount</th>
+            <th>Status</th>
+            <th class="text-right">Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (booking of bookings; track booking.id) {
+            <tr>
+              <td class="font-bold text-gray-400">#{{ booking.id }}</td>
+              <td>
+                <div class="flex items-center gap-3">
+                  <div class="w-10 h-10 rounded bg-gray-100 overflow-hidden">
+                    <img [src]="booking.car_image" class="w-full h-full object-cover" />
+                  </div>
+                  <div>
+                    <p class="font-bold text-gray-900 leading-tight">{{ booking.brand }} {{ booking.model }}</p>
+                    <p class="text-[10px] text-gray-500">{{ booking.year }} • {{ booking.location_city }}</p>
+                  </div>
+                </div>
+              </td>
+              <td>
+                <p class="font-medium text-gray-800 text-sm">{{ booking.customer_name }}</p>
+                <p class="text-xs text-gray-500">{{ booking.customer_phone }}</p>
+              </td>
+              <td class="text-xs">
+                <p class="font-bold text-gray-700">{{ booking.start_date | date:'mediumDate' }} - {{ booking.end_date | date:'mediumDate' }}</p>
+                <p class="text-primary font-semibold mt-0.5">{{ booking.weeks_count }} Weeks Selected</p>
+              </td>
+              <td class="font-bold">{{ booking.total_amount | currency:'AUD' }}</td>
+              <td>
+                <span [class]="'badge-' + booking.status">{{ booking.status }}</span>
+              </td>
+              <td class="text-right">
+                <button class="p-2 text-gray-400 hover:text-primary rounded-lg transition-colors">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+                </button>
+              </td>
+            </tr>
+          } @empty {
+            <tr>
+              <td colspan="7" class="text-center py-20">
+                <p class="text-gray-400">No bookings yet.</p>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
