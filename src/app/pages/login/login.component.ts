@@ -11,8 +11,9 @@ import { AuthService } from '../../core/services/auth.service';
   templateUrl: './login.component.html',
 })
 export class LoginComponent {
-  email = '';
-  password = '';
+  email = 'admin@carmate.com.au';
+  password = 'password123';
+  showPassword = false;
   loading = false;
   errorMessage = '';
 

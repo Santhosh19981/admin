@@ -12,6 +12,7 @@ export class TopbarComponent {
   @Output() toggleSidebar = new EventEmitter<void>();
 
   isDarkMode = false;
+  showNotifications = false;
 
   constructor() {
     this.isDarkMode = document.documentElement.classList.contains('dark');
@@ -26,5 +27,9 @@ export class TopbarComponent {
       document.documentElement.classList.remove('dark');
       localStorage.setItem('theme', 'light');
     }
+  }
+
+  toggleNotifications() {
+    this.showNotifications = !this.showNotifications;
   }
 }

@@ -46,18 +46,18 @@
                     }
                   </div>
                   <div>
-                    <p class="font-bold text-gray-900 group-hover:text-primary transition-colors">{{ car.brand }} {{ car.model }}</p>
-                    <p class="text-xs text-gray-500">{{ car.year }} • {{ car.transmission }}</p>
+                    <p class="font-bold text-gray-900 dark:text-white group-hover:text-primary transition-colors">{{ car.brand }} {{ car.model }}</p>
+                    <p class="text-xs text-gray-400">{{ car.year }} • {{ car.transmission }}</p>
                   </div>
                 </div>
               </td>
-              <td class="text-sm">
+              <td class="text-sm dark:text-gray-300">
                 <p>{{ car.location_city }}</p>
                 <p class="text-xs text-gray-500">{{ car.location_state }}</p>
               </td>
-              <td class="font-bold text-gray-900">{{ car.weekly_price | currency:'AUD' }}</td>
+              <td class="font-bold text-gray-900 dark:text-white">{{ car.weekly_price | currency:'AUD' }}</td>
               <td>
-                <p class="text-xs font-medium">{{ car.owner_name }}</p>
+                <p class="text-xs font-medium text-gray-800 dark:text-gray-200">{{ car.owner_name }}</p>
                 <p class="text-[10px] text-gray-400">Verified ID: {{ car.owner_verified ? 'Yes' : 'No' }}</p>
               </td>
               <td>

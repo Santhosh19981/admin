@@ -1,0 +1,78 @@
+<div class="space-y-6 animate-fade-in pb-10">
+  <div class="flex items-center justify-between">
+    <div>
+      <h1 class="text-2xl font-bold text-gray-900 dark:text-white">Financial Reports</h1>
+      <p class="text-sm text-gray-500">Comprehensive analytics and platform performance metrics.</p>
+    </div>
+    <select class="form-input !py-2 !px-4 text-sm w-40">
+      <option value="12m">Last 12 Months</option>
+      <option value="6m">Last 6 Months</option>
+      <option value="ytd">Year to Date</option>
+    </select>
+  </div>
+
+  @if (loading) {
+    <div class="flex items-center justify-center p-20">
+      <div class="w-10 h-10 border-4 border-primary border-t-transparent rounded-full animate-spin"></div>
+    </div>
+  } @else {
+    <!-- Metrics Row -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div class="card bg-gradient-to-br from-indigo-500 to-purple-600 text-white border-none shadow-lg">
+        <p class="text-sm font-semibold opacity-80 uppercase tracking-wider">Total Bookings</p>
+        <h2 class="text-4xl font-black mt-2">{{ reportsData?.metrics?.total_bookings || 0 }}</h2>
+      </div>
+      <div class="card bg-gradient-to-br from-emerald-500 to-teal-600 text-white border-none shadow-lg">
+        <p class="text-sm font-semibold opacity-80 uppercase tracking-wider">Avg Booking Value</p>
+        <h2 class="text-4xl font-black mt-2">{{ (reportsData?.metrics?.avg_booking_value || 0) | currency:'AUD' }}</h2>
+      </div>
+      <div class="card bg-gradient-to-br from-rose-500 to-red-600 text-white border-none shadow-lg">
+        <p class="text-sm font-semibold opacity-80 uppercase tracking-wider">Cancellation Volume</p>
+        <h2 class="text-4xl font-black mt-2">{{ reportsData?.metrics?.cancelled_bookings || 0 }}</h2>
+      </div>
+    </div>
+
+    <!-- Charts Row -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <div class="card">
+        <h3 class="font-bold mb-4">Revenue & Gross Volume Trend</h3>
+        <div class="h-80 relative">
+          <canvas #revenueVolumeChart></canvas>
+        </div>
+      </div>
+      <div class="card">
+        <h3 class="font-bold mb-4">Platform User Growth</h3>
+        <div class="h-80 relative">
+          <canvas #userGrowthChart></canvas>
+        </div>
+      </div>
+    </div>
+
+    <!-- Top Car Performers -->
+    <div class="card p-0 overflow-hidden mt-6">
+      <div class="p-4 border-b border-gray-100 dark:border-gray-800">
+        <h3 class="font-bold">Top Performing Brands</h3>
+      </div>
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Brand</th>
+            <th>Total Bookings</th>
+            <th class="text-right">Generated Revenue</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (brand of reportsData?.brandPerformance; track brand.brand) {
+            <tr>
+              <td class="font-bold text-gray-900 dark:text-white">{{ brand.brand }}</td>
+              <td class="dark:text-gray-400">{{ brand.total_bookings }} completed rentals</td>
+              <td class="text-right font-black text-emerald-600">{{ brand.total_revenue | currency:'AUD' }}</td>
+            </tr>
+          } @empty {
+            <tr><td colspan="3" class="text-center text-gray-400 py-6">No sufficient data</td></tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</div>

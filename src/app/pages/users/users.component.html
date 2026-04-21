@@ -13,18 +13,18 @@
   </div>
 
   <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
-    <div class="card bg-gradient-to-br from-primary-50 to-white">
-      <p class="text-xs text-gray-400 font-bold uppercase tracking-widest mb-1">Total Owners</p>
+    <div class="card bg-gradient-to-br from-primary-50 to-white dark:from-primary-900/10 dark:to-dark-900">
+      <p class="text-[10px] text-gray-400 font-bold uppercase tracking-widest mb-1">Total Owners</p>
       <h3 class="text-2xl font-black text-primary">{{ stats?.total_owners || 0 }}</h3>
       <p class="text-[10px] text-emerald-600 font-bold mt-2">+4 New this week</p>
     </div>
-    <div class="card bg-gradient-to-br from-emerald-50 to-white">
-      <p class="text-xs text-gray-400 font-bold uppercase tracking-widest mb-1">Total Customers</p>
+    <div class="card bg-gradient-to-br from-emerald-50 to-white dark:from-emerald-900/10 dark:to-dark-900">
+      <p class="text-[10px] text-gray-400 font-bold uppercase tracking-widest mb-1">Total Customers</p>
       <h3 class="text-2xl font-black text-emerald-600">{{ stats?.total_customers || 0 }}</h3>
       <p class="text-[10px] text-emerald-600 font-bold mt-2">+12 New this week</p>
     </div>
-    <div class="card bg-gradient-to-br from-amber-50 to-white">
-      <p class="text-xs text-gray-400 font-bold uppercase tracking-widest mb-1">Identity Pending</p>
+    <div class="card bg-gradient-to-br from-amber-50 to-white dark:from-amber-900/10 dark:to-dark-900">
+      <p class="text-[10px] text-gray-400 font-bold uppercase tracking-widest mb-1">Identity Pending</p>
       <h3 class="text-2xl font-black text-amber-600">8</h3>
       <p class="text-[10px] text-amber-600 font-bold mt-2">Requires verification</p>
     </div>
@@ -52,18 +52,18 @@
                     {{ user.name.charAt(0) }}
                   </div>
                   <div>
-                    <p class="font-bold text-gray-900 text-sm">{{ user.name }}</p>
-                    <p class="text-xs text-gray-500">{{ user.email }}</p>
+                    <p class="font-bold text-gray-900 dark:text-white text-sm leading-tight">{{ user.name }}</p>
+                    <p class="text-[10px] text-gray-500">{{ user.email }}</p>
                   </div>
                 </div>
               </td>
               <td>
-                <span class="px-2 py-1 bg-gray-100 text-gray-600 text-[10px] font-bold uppercase rounded-md">
+                <span class="px-2 py-1 bg-gray-100 dark:bg-dark-900 text-gray-600 dark:text-gray-400 text-[10px] font-bold uppercase rounded-md">
                   {{ user.role }}
                 </span>
               </td>
-              <td class="text-xs text-gray-500">{{ user.created_at | date:'mediumDate' }}</td>
-              <td class="text-xs font-bold text-gray-700">
+              <td class="text-xs text-gray-500 dark:text-gray-400">{{ user.created_at | date:'mediumDate' }}</td>
+              <td class="text-xs font-bold text-gray-700 dark:text-gray-300">
                 {{ user.role === 'owner' ? '5 Cars' : '12 Bookings' }}
               </td>
               <td>

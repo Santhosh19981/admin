@@ -6,16 +6,25 @@
 
   <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
     <div class="lg:col-span-1 space-y-6">
-      <div class="card bg-primary text-white border-none shadow-2xl relative overflow-hidden">
-        <div class="relative z-10">
-          <p class="text-xs font-bold uppercase opacity-60 mb-2">Current Active Rate</p>
-          <div class="flex items-end gap-1">
-            <h2 class="text-5xl font-black">{{ currentCommission?.percentage || 15 }}%</h2>
-            <span class="text-xs mb-2 opacity-80">Platform Fee</span>
+      <div class="bg-gradient-to-br from-blue-600 to-indigo-900 rounded-3xl p-8 text-white shadow-[0_20px_50px_rgba(79,70,229,0.3)] relative overflow-hidden group">
+        <!-- Abstract Shapes -->
+        <div class="absolute -top-10 -right-10 w-40 h-40 bg-white/10 rounded-full blur-3xl transform group-hover:scale-150 transition-transform duration-700"></div>
+        <div class="absolute -bottom-10 -left-10 w-40 h-40 bg-blue-500/20 rounded-full blur-3xl transform group-hover:scale-150 transition-transform duration-700"></div>
+        
+        <div class="relative z-10 flex flex-col items-center text-center space-y-4">
+          <div class="w-16 h-16 rounded-2xl bg-white/10 backdrop-blur-md flex items-center justify-center border border-white/20 mb-2">
+            <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
           </div>
-          <p class="text-[10px] mt-4 opacity-60 italic">Last updated: {{ currentCommission?.effective_from | date:'mediumDate' }}</p>
+          <div>
+            <p class="text-sm font-bold uppercase tracking-widest text-blue-200">Current Active Rate</p>
+            <div class="flex items-center justify-center gap-1 mt-2">
+              <h2 class="text-6xl font-black tracking-tighter">{{ currentCommission?.percentage || 15 }}%</h2>
+            </div>
+          </div>
+          <div class="w-full h-px bg-white/20 my-4"></div>
+          <p class="text-xs text-blue-100 font-medium">Platform Fee</p>
+          <p class="text-[10px] text-blue-300 italic">Last updated: {{ currentCommission?.effective_from | date:'medium' }}</p>
         </div>
-        <div class="absolute -right-8 -bottom-8 w-32 h-32 bg-white/10 rounded-full blur-2xl"></div>
       </div>
 
       <div class="card space-y-4">
@@ -33,8 +42,8 @@
 
     <div class="lg:col-span-2">
       <div class="card p-0 overflow-hidden shadow-lg">
-        <div class="p-6 border-b border-gray-100">
-          <h3 class="font-bold">Commission History</h3>
+        <div class="p-6 border-b border-gray-100 dark:border-gray-800">
+          <h3 class="font-bold text-gray-900 dark:text-white">Commission History</h3>
         </div>
         <table class="data-table">
           <thead>
@@ -48,9 +57,9 @@
           <tbody>
             @for (row of history; track row.id) {
               <tr>
-                <td class="text-sm">{{ row.effective_from | date:'medium' }}</td>
-                <td class="font-bold text-gray-900">{{ row.percentage }}%</td>
-                <td class="text-sm">Admin</td>
+                <td class="text-sm dark:text-gray-400">{{ row.effective_from | date:'medium' }}</td>
+                <td class="font-bold text-gray-900 dark:text-white">{{ row.percentage }}%</td>
+                <td class="text-sm dark:text-gray-400">Admin</td>
                 <td>
                   @if ($first) {
                     <span class="badge badge-approved">Active</span>

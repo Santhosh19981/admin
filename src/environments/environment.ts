@@ -1,5 +1,5 @@
 export const environment = {
-  production: true,
-  apiUrl: 'https://backend-five-ecru.vercel.app/api',
+  production: false,
+  apiUrl: 'http://localhost:3000/api',
   stripePublishableKey: 'pk_test_your_stripe_key'
 };

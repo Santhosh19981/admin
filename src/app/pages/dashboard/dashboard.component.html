@@ -39,8 +39,8 @@
           <option>Last Year</option>
         </select>
       </div>
-      <div class="h-64 flex items-center justify-center bg-gray-50 dark:bg-dark-900 rounded-xl border border-dashed border-gray-300 dark:border-gray-700">
-        <p class="text-gray-400 text-sm">Revenue analytics chart will render here</p>
+      <div class="h-64 flex items-center justify-center bg-gray-50 dark:bg-dark-900 rounded-xl relative p-4">
+        <canvas #revenueChart></canvas>
       </div>
     </div>
 
@@ -50,11 +50,11 @@
         <h3 class="text-lg font-bold text-gray-800 dark:text-white">Recent Bookings</h3>
         <button routerLink="/bookings" class="text-primary text-sm font-semibold hover:underline">View All</button>
       </div>
-      <div class="space-y-4">
+      <div class="space-y-4 max-h-[400px] overflow-y-auto pr-2 custom-scrollbar">
         @for (booking of recentBookings; track booking.id) {
           <div class="flex items-center gap-4 p-3 hover:bg-gray-50 dark:hover:bg-dark-900 rounded-xl transition-colors">
-            <div class="w-12 h-12 bg-primary-50 dark:bg-primary/20 rounded-lg flex items-center justify-center text-primary">
-              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            <div class="w-12 h-12 bg-primary-100 dark:bg-primary/20 rounded-lg flex items-center justify-center text-primary-600 dark:text-primary-400">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
             </div>
             <div class="flex-1">
               <p class="text-sm font-bold text-gray-900 dark:text-white">{{ booking.brand }} {{ booking.model }}</p>
@@ -95,7 +95,7 @@
             <tr>
               <td>
                 <div class="flex items-center gap-3">
-                  <div class="w-10 h-10 rounded bg-gray-200 animate-pulse"></div>
+                  <img [src]="car.primary_image || 'assets/placeholder-car.png'" class="w-12 h-10 rounded object-cover shadow-sm bg-gray-200">
                   <div>
                     <p class="font-bold text-gray-900 dark:text-white">{{ car.brand }} {{ car.model }}</p>
                     <p class="text-xs text-gray-500">{{ car.year }} • {{ car.fuel_type }}</p>

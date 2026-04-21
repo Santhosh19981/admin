@@ -39,29 +39,29 @@
               <td class="font-bold text-gray-400">#{{ booking.id }}</td>
               <td>
                 <div class="flex items-center gap-3">
-                  <div class="w-10 h-10 rounded bg-gray-100 overflow-hidden">
-                    <img [src]="booking.car_image" class="w-full h-full object-cover" />
+                  <div class="w-10 h-10 rounded bg-gray-100 overflow-hidden flex items-center justify-center">
+                    <img [src]="booking.primary_image || 'assets/placeholder-car.png'" class="w-full h-full object-cover" />
                   </div>
                   <div>
-                    <p class="font-bold text-gray-900 leading-tight">{{ booking.brand }} {{ booking.model }}</p>
+                    <p class="font-bold text-gray-900 dark:text-white leading-tight">{{ booking.brand }} {{ booking.model }}</p>
                     <p class="text-[10px] text-gray-500">{{ booking.year }} • {{ booking.location_city }}</p>
                   </div>
                 </div>
               </td>
               <td>
-                <p class="font-medium text-gray-800 text-sm">{{ booking.customer_name }}</p>
+                <p class="font-medium text-gray-800 dark:text-gray-200 text-sm">{{ booking.customer_name }}</p>
                 <p class="text-xs text-gray-500">{{ booking.customer_phone }}</p>
               </td>
               <td class="text-xs">
-                <p class="font-bold text-gray-700">{{ booking.start_date | date:'mediumDate' }} - {{ booking.end_date | date:'mediumDate' }}</p>
+                <p class="font-bold text-gray-700 dark:text-gray-300">{{ booking.start_date | date:'mediumDate' }} - {{ booking.end_date | date:'mediumDate' }}</p>
                 <p class="text-primary font-semibold mt-0.5">{{ booking.weeks_count }} Weeks Selected</p>
               </td>
-              <td class="font-bold">{{ booking.total_amount | currency:'AUD' }}</td>
+              <td class="font-bold text-gray-900 dark:text-white">{{ booking.total_amount | currency:'AUD' }}</td>
               <td>
                 <span [class]="'badge-' + booking.status">{{ booking.status }}</span>
               </td>
               <td class="text-right">
-                <button class="p-2 text-gray-400 hover:text-primary rounded-lg transition-colors">
+                <button (click)="viewBooking(booking)" class="p-2 text-gray-400 hover:text-primary rounded-lg transition-colors">
                   <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
                 </button>
               </td>

@@ -26,4 +26,8 @@ export class BookingsComponent implements OnInit {
       }
     });
   }
+
+  viewBooking(booking: any) {
+    alert(`Booking Details:\n\nID: #${booking.id}\nCar: ${booking.brand} ${booking.model}\nCustomer: ${booking.customer_name}\nDates: ${booking.start_date.split('T')[0]} to ${booking.end_date.split('T')[0]}\nTotal Amount: $${booking.total_amount}\nStatus: ${booking.status.toUpperCase()}`);
+  }
 }
